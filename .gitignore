@@ -1,0 +1,18 @@
+# Virtual Environments
+.venv/
+.venv*/
+venv/
+ENV/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database (optional - if you want fresh seed on cloud)
+# dev_graveyard.db
+
+# OS files
+.DS_Store
+Thumbs.db

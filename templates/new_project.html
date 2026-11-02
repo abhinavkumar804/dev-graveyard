@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Submit a project — Dev Graveyard{% endblock %}
+{% block content %}
+<section class="form-wrap">
+  <div class="eyebrow">GIVE IT A SECOND LIFE</div><h1>Submit a project</h1>
+  <p class="muted">Share a project that needs a new maintainer.</p>
+  <form class="project-form" method="post" action="/projects/new">
+    <label>Project title<input name="title" required maxlength="160" placeholder="e.g. Campus Event Finder"></label>
+    <label>Description<textarea name="description" required rows="5" placeholder="What does it do, and what still needs work?"></textarea></label>
+    <label>Technology stack<input name="tech_stack" placeholder="Python, FastAPI, SQLite"></label>
+    <label>Repository URL<input name="repo_url" type="url" placeholder="https://github.com/username/project"></label>
+    <button class="button" type="submit">Publish project →</button>
+  </form>
+</section>
+{% endblock %}

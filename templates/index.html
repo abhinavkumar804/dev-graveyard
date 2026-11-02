@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dev Graveyard — Rescue unfinished projects{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">THE HOME FOR UNFINISHED CODE</div>
+  <h1>Great ideas deserve<br><span>a second life.</span></h1>
+  <p>Discover abandoned side projects, adopt an idea, and help bring useful code back to life.</p>
+  <a class="button" href="/projects/new">Submit a project <span>↗</span></a>
+</section>
+
+<section class="stats">
+  <div><strong>{{ total }}</strong><span>Projects listed</span></div>
+  <div><strong>{{ orphaned }}</strong><span>Looking for a maintainer</span></div>
+  <div><strong>{{ adopted }}</strong><span>Adopted projects</span></div>
+</section>
+
+<section class="section-head">
+  <div>
+    <div class="eyebrow">THE COLLECTION</div>
+    <h2>Explore projects</h2>
+  </div>
+  <div id="search-spinner" class="htmx-indicator search-status">
+    <span class="spinner-dot"></span> Searching...
+  </div>
+</section>
+
+<form class="filters" action="/" method="get"
+      hx-get="/projects/search"
+      hx-target="#project-results"
+      hx-swap="outerHTML"
+      hx-indicator="#search-spinner">
+  <input type="search"
+         name="q"
+         value="{{ q }}"
+         placeholder="Live search by title, description, or technology stack..."
+         autocomplete="off"
+         hx-get="/projects/search"
+         hx-target="#project-results"
+         hx-swap="outerHTML"
+         hx-trigger="keyup changed delay:300ms, search"
+         hx-include="[name='status']"
+         hx-indicator="#search-spinner">
+
+  <select name="status"
+          hx-get="/projects/search"
+          hx-target="#project-results"
+          hx-swap="outerHTML"
+          hx-trigger="change"
+          hx-include="[name='q']"
+          hx-indicator="#search-spinner">
+    <option value="">All statuses</option>
+    <option value="Orphaned" {% if status == "Orphaned" %}selected{% endif %}>Orphaned</option>
+    <option value="Adopted" {% if status == "Adopted" %}selected{% endif %}>Adopted</option>
+  </select>
+
+  <button class="button" type="submit">Search</button>
+  {% if q or status %}
+    <a href="/" class="clear-button">Clear</a>
+  {% endif %}
+</form>
+
+{% include "partials/project_grid.html" %}
+{% endblock %}

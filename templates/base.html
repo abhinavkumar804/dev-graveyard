@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dev Graveyard{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- HTMX 1.9 for reactive partial page updates without bulky client JS frameworks -->
+  <script src="/static/htmx.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">⚰ Dev <span>Graveyard</span></a>
+  <nav>
+    <a href="/">Explore</a>
+    <a class="nav-button" href="/projects/new">+ Submit project</a>
+  </nav>
+</header>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <p>Dev Graveyard · Give unfinished projects a second life.</p>
+  <p style="margin-top: 6px; color: var(--accent); font-weight: 600;">Developed by Abhinav Kumar</p>
+</footer>
+</body>
+</html>

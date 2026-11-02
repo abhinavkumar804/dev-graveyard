@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — Dev Graveyard{% endblock %}
+{% block content %}
+<a class="back-link" href="/">← Back to projects</a>
+<section class="detail-card">
+  <div class="card-top"><span class="status {{ project.status|lower }}">{{ project.status }}</span><span class="project-id">PROJECT #{{ "%03d"|format(project.id) }}</span></div>
+  <h1>{{ project.title }}</h1>
+  <p class="detail-description">{{ project.description }}</p>
+  <div class="detail-label">TECH STACK</div><p>{{ project.tech_stack or "Not specified" }}</p>
+  {% if project.repo_url %}<div class="detail-label">REPOSITORY</div><p><a class="repo-link" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">{{ project.repo_url }}</a></p>{% endif %}
+  <div class="actions">
+  {% if project.status == "Orphaned" %}
+    <form method="post" action="/projects/{{ project.id }}/adopt"><button class="button" type="submit">Adopt this project ✓</button></form>
+  {% else %}
+    <form method="post" action="/projects/{{ project.id }}/reopen"><button class="button secondary" type="submit">Return to orphaned</button></form>
+  {% endif %}
+  </div>
+  <p class="small-note">Demo version: adoption status is recorded locally and does not verify repository ownership.</p>
+</section>
+{% endblock %}
