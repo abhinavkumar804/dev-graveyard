@@ -1,3 +1,5 @@
+import os
+import shutil
 from pathlib import Path
 from datetime import datetime
 from fastapi import FastAPI, Request, Form, HTTPException
@@ -8,7 +10,17 @@ from sqlalchemy import create_engine, String, Text, DateTime, select, or_
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_URL = f"sqlite:///{BASE_DIR / 'dev_graveyard.db'}"
+
+# Support for Vercel Serverless environment (read-only filesystem handling)
+if os.environ.get("VERCEL"):
+    DB_FILE = Path("/tmp/dev_graveyard.db")
+    ORIG_DB = BASE_DIR / "dev_graveyard.db"
+    if not DB_FILE.exists() and ORIG_DB.exists():
+        shutil.copy(ORIG_DB, DB_FILE)
+    DATABASE_URL = f"sqlite:///{DB_FILE}"
+else:
+    DATABASE_URL = f"sqlite:///{BASE_DIR / 'dev_graveyard.db'}"
+
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
